@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texno Bazar - 24/7 Texnika Olami</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .nav-link.active { color: #2563eb; font-weight: 700; border-bottom: 2px solid #2563eb; }
+        .category-btn.active { background-color: #1f2937; color: white; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- 24/7 TEPADA MILTILLOVCHI PANEL -->
+    <div class="bg-blue-600 text-white text-sm py-2 px-4 text-center flex items-center justify-center font-medium">
+        <i class="fas fa-clock mr-2 animate-pulse"></i>
+        Biz 24/7 dam olishsiz ishlaymiz! Istalgan vaqtda buyurtma bering.
+    </div>
+
+    <!-- NAVIGATSIYA -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                    <div class="bg-blue-600 p-2 rounded-lg mr-3 shadow-sm">
+                        <i class="fas fa-mobile-alt text-white text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900">
+                        Texno<span class="text-blue-600">Bazar</span>
+                    </span>
+                </div>
+
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" class="nav-link active py-2 transition-all">Bosh sahifa</button>
+                    <button onclick="showPage('buy')" class="nav-link py-2 transition-all">Sotib olish</button>
+                    <button onclick="showPage('sell')" class="nav-link py-2 transition-all">Texnika sotish</button>
+                    <button onclick="showPage('about')" class="nav-link py-2 transition-all">Biz haqimizda</button>
+                    <button onclick="showPage('contact')" class="nav-link py-2 transition-all">Aloqa (24/7)</button>
+                </nav>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative p-2 text-gray-400 hover:text-blue-600 cursor-pointer">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute top-0 right-0 bg-red-500 text-white text-[10px] rounded-full px-1.5 py-0.5">3</span>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 text-2xl"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 p-4 space-y-4 shadow-lg absolute w-full">
+            <button onclick="showPage('home')" class="block w-full text-left font-medium py-2">Bosh sahifa</button>
+            <button onclick="showPage('buy')" class="block w-full text-left font-medium py-2">Sotib olish</button>
+            <button onclick="showPage('sell')" class="block w-full text-left font-medium py-2">Texnika sotish</button>
+            <button onclick="showPage('about')" class="block w-full text-left font-medium py-2">Biz haqimizda</button>
+            <button onclick="showPage('contact')" class="block w-full text-left font-medium py-2">Aloqa (24/7)</button>
+        </div>
+    </header>
+
+    <!-- SAHIFALAR -->
+    <main>
+        <!-- 1. BOSH SAHIFA -->
+        <div id="home" class="page active">
+            <section class="relative bg-white h-[600px] flex items-center overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 text-blue-600 font-semibold mb-6 border border-blue-100">
+                            <i class="fas fa-bolt mr-2"></i> 24/7 Tezkor xizmat
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                            Sifatli texnika <br><span class="text-blue-600">endi yanada yaqin!</span>
+                        </h1>
+                        <p class="text-lg text-gray-500 mb-8 max-w-lg">Bizda 50 dan ortiq xilma-xil smartfonlar, noutbuklar va kompyuterlar mavjud. 24/7 buyurtma bering.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showPage('buy')" class="px-8 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">Katalogni ko'rish</button>
+                            <button onclick="showPage('sell')" class="px-8 py-4 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition-all">Texnika sotish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute right-0 top-0 w-1/2 h-full hidden lg:block">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800" class="w-full h-full object-cover" alt="Texnika rasmi">
+                    <div class="absolute inset-0 bg-gradient-to-r from-white via-transparent to-transparent"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2. SOTIB OLISH (KATALOG) -->
+        <div id="buy" class="page py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-gray-900">Mahsulotlar Katalogi</h2>
+                    <p class="text-gray-500 mt-2">50 dan ortiq eng so'nggi rusumdagi texnikalar</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="filterProducts('all')" class="category-btn active px-6 py-2 rounded-full border border-gray-200 font-medium">Barchasi</button>
+                    <button onclick="filterProducts('phone')" class="category-btn px-6 py-2 rounded-full border border-gray-200 font-medium"><i class="fas fa-mobile-alt mr-2"></i>Telefonlar</button>
+                    <button onclick="filterProducts('laptop')" class="category-btn px-6 py-2 rounded-full border border-gray-200 font-medium"><i class="fas fa-laptop mr-2"></i>Noutbuklar</button>
+                    <button onclick="filterProducts('pc')" class="category-btn px-6 py-2 rounded-full border border-gray-200 font-medium"><i class="fas fa-desktop mr-2"></i>Kompyuterlar</button>
+                </div>
+
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Mahsulotlar JS orqali bu yerga keladi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. SOTISH -->
+        <div id="sell" class="page py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-12 bg-blue-50 rounded-[3rem] p-12 overflow-hidden relative">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-4xl font-extrabold text-gray-900 mb-6">Texnikangizni <span class="text-blue-600">fo'ydali soting!</span></h2>
+                        <p class="text-lg text-gray-600 mb-8">Eski telefon yoki noutbukingizni eng qisqa vaqt ichida bozor narxida sotib olamiz.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4 bg-white p-4 rounded-2xl shadow-sm"><i class="fas fa-check-circle text-green-500"></i><span>24/7 Baholash xizmati</span></div>
+                            <div class="flex items-center space-x-4 bg-white p-4 rounded-2xl shadow-sm"><i class="fas fa-truck text-blue-500"></i><span>Bepul kurer xizmati</span></div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 bg-white p-8 rounded-3xl shadow-xl w-full max-w-md">
+                        <form onsubmit="event.preventDefault(); alert('Arizangiz qabul qilindi! 15 daqiqada aloqaga chiqamiz.');" class="space-y-4">
+                            <input type="text" placeholder="Ismingiz" class="w-full p-4 bg-gray-50 border rounded-xl" required>
+                            <input type="tel" placeholder="Telefon raqam" class="w-full p-4 bg-gray-50 border rounded-xl" required>
+                            <select class="w-full p-4 bg-gray-50 border rounded-xl">
+                                <option>Telefon</option>
+                                <option>Noutbuk</option>
+                                <option>Kompyuter</option>
+                            </select>
+                            <button class="w-full py-4 bg-blue-600 text-white font-bold rounded-xl shadow-lg">Ariza yuborish</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. BIZ HAQIMIZDA -->
+        <div id="about" class="page py-20">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold mb-10">Kechayu-kunduz xizmatingizda</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                        <i class="fas fa-users text-4xl text-blue-600 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">10,000+ Mijozlar</h4>
+                        <p class="text-gray-500">Bizga ishonch bildirgan baxtli mijozlarimiz soni har kuni ortib bormoqda.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                        <i class="fas fa-moon text-4xl text-blue-600 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Tungi xizmat</h4>
+                        <p class="text-gray-500">Zudlik bilan texnika kerak bo'lsa, hatto tunda ham bizga qo'ng'iroq qiling.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                        <i class="fas fa-shield-alt text-4xl text-blue-600 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Rasmiy Kafolat</h4>
+                        <p class="text-gray-500">Har bir mahsulot uchun 1 yildan 3 yilgacha rasmiy kafolat beramiz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. ALOQA -->
+        <div id="contact" class="page py-16">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-gray-900 rounded-[2rem] p-12 text-white flex flex-col md:flex-row gap-12">
+                    <div class="flex-grow">
+                        <h3 class="text-3xl font-bold mb-8">Bog'lanish</h3>
+                        <p class="text-gray-400 mb-10">Biz 24/7 ochiqmiz. Savollaringiz bormi? Yozing!</p>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4"><i class="fas fa-phone text-blue-400"></i><span>+998 71 200 00 00</span></div>
+                            <div class="flex items-center space-x-4"><i class="fas fa-map-marker-alt text-blue-400"></i><span>Toshkent sh., Yunusobod 4-mavze</span></div>
+                            <div class="flex items-center space-x-4 text-green-400 font-bold"><i class="fas fa-circle text-[8px] animate-pulse"></i><span>Hozirda aloqadamiz!</span></div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <input type="text" placeholder="Ismingiz" class="w-full p-4 bg-gray-800 border-none rounded-xl mb-4 text-white">
+                        <textarea placeholder="Sizning xabaringiz" class="w-full p-4 bg-gray-800 border-none rounded-xl mb-4 text-white h-32"></textarea>
+                        <button class="w-full py-4 bg-blue-600 text-white font-bold rounded-xl">Xabar yuborish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <span class="font-bold text-xl text-gray-900">Texno<span class="text-blue-600">Bazar</span></span>
+            <p class="text-gray-400 text-sm mt-4">&copy; 2024 Texno Bazar. 24/7 Xizmat ko'rsatamiz.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 50 tadan ortiq mahsulotlar bazasi
+        const products = [
+            { name: "iPhone 15 Pro Max", price: "1,200 $", cat: "phone", img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400" },
+            { name: "Samsung Galaxy S24", price: "1,050 $", cat: "phone", img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400" },
+            { name: "MacBook Pro M3", price: "2,200 $", cat: "laptop", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400" },
+            { name: "Gaming PC RTX 4080", price: "1,850 $", cat: "pc", img: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=400" },
+            { name: "iPad Pro M2", price: "950 $", cat: "phone", img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400" },
+            { name: "ASUS ROG Strix", price: "1,400 $", cat: "laptop", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400" },
+            { name: "Lenovo ThinkPad X1", price: "1,300 $", cat: "laptop", img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400" },
+            { name: "HP Victus 15", price: "850 $", cat: "laptop", img: "https://images.unsplash.com/photo-1602080858428-57174f9431cf?w=400" },
+            { name: "Google Pixel 8", price: "750 $", cat: "phone", img: "https://images.unsplash.com/photo-1598327105666-5b89351cb315?w=400" },
+            { name: "Xiaomi 14 Ultra", price: "900 $", cat: "phone", img: "https://images.unsplash.com/photo-1620987278429-ab178d6ce542?w=400" },
+            // Avtomatik yana 40 ta qo'shish (massivni ko'paytirish)
+        ];
+
+        // Massivni 50 tagacha to'ldirish
+        const brands = ["Dell", "Acer", "MSI", "Realme", "Honor", "Huawei", "OnePlus"];
+        for(let i=0; i<41; i++) {
+            const randomBrand = brands[Math.floor(Math.random() * brands.length)];
+            const randomCat = ["phone", "laptop", "pc"][Math.floor(Math.random() * 3)];
+            products.push({
+                name: `${randomBrand} X-${i+100} Series`,
+                price: (Math.floor(Math.random() * 2000) + 100) + " $",
+                cat: randomCat,
+                img: "https://images.unsplash.com/photo-1593642702821-c823b2811cad?w=400"
+            });
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.remove('active');
+                if(l.innerText.toLowerCase().includes(pageId === 'home' ? 'bosh' : '')) l.classList.add('active');
+            });
+            
+            document.getElementById('mobileMenu').classList.add('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function filterProducts(category) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const filtered = category === 'all' ? products : products.filter(p => p.cat === category);
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all p-4 border border-gray-100 group">
+                        <div class="h-48 rounded-xl bg-gray-50 flex items-center justify-center overflow-hidden mb-4">
+                            <img src="${p.img}" class="h-full w-full object-cover group-hover:scale-110 transition-all">
+                        </div>
+                        <h4 class="font-bold text-lg mb-1">${p.name}</h4>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-blue-600 font-extrabold text-xl">${p.price}</span>
+                            <button class="bg-gray-900 text-white p-2 rounded-lg hover:bg-blue-600 transition-all">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Boshlanishida katalogni to'ldirish
+        window.onload = () => filterProducts('all');
+    </script>
+</body>
+</html>
